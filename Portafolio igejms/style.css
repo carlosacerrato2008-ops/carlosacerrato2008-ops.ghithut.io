@@ -1,0 +1,571 @@
+/* Paleta de Colores Wix-Style */
+:root {
+    --azul-ejms: #0a2342;
+    --verde-acento: #2ca58d;
+    --dorado: #d4af37;
+    --blanco: #ffffff;
+    --gris-fondo: #f8faf9;
+    --texto: #333333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 8%;
+    background: rgba(255, 255, 255, 0.98);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 2000;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-logo { height: 50px; }
+
+.logo-text {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--azul-ejms);
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--azul-ejms);
+    margin-left: 30px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.nav-links a:hover { color: var(--verde-acento); }
+/*Para la barra lateral*/
+#check {
+    display: none !important; /* Esto mata el cuadrito */
+    position: absolute;       /* Lo saca del flujo para que no estorbe */
+}
+
+.checkbtn {
+    display: none;            /* Se esconde en PC */
+    cursor: pointer;
+}
+/*CONFIGURACIÓN BASE (PC) */
+#check { 
+    display: none;      /* Lo oculta visualmente */
+    
+}
+
+.checkbtn {
+    display: none; /* Se oculta en pantalla completa */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 35px;
+    height: 30px;
+    cursor: pointer;
+    z-index: 3000; /* Por encima de todo */
+}
+
+.bar {
+    display: block;
+    width: 30px;
+    height: 4px;
+    background-color: #0a2342; /* Tu azul EJMS */
+    margin: 3px 0;
+    border-radius: 2px;
+    transition: 0.4s;
+}
+
+/*ESTO ACTIVA EL MODO MÓVIL AL MINIMIZAR LA PESTAÑA*/
+@media (max-width: 1024px) { /* Aumenté a 1024px para que lo veas más rápido al reducir */
+    
+    .checkbtn {
+        display: flex; /* Muestra las 3 líneas */
+    }
+
+    .nav-links {
+        position: fixed;
+        width: 100%;
+        height: 100vh;
+        background: white;
+        top: 0;
+        left: -100%; /* Escondido a la izquierda */
+        text-align: center;
+        flex-direction: column;
+        justify-content: center;
+        transition: 0.5s ease;
+        z-index: 2000;
+    }
+
+    /* Cuando el checkbox se activa al hacer clic en las líneas */
+    #check:checked ~ .nav-links {
+        left: 0; /* Aparece el menú */
+    }
+
+    /* Ocultar los links de la barra horizontal de PC */
+    .nav-links li {
+        margin: 20px 0;
+    }
+
+    /* Animación de las barras a X */
+    #check:checked ~ .checkbtn .bar:nth-child(1) {
+        transform: rotate(-45deg) translate(-7px, 6px);
+    }
+    #check:checked ~ .checkbtn .bar:nth-child(2) {
+        opacity: 0;
+    }
+    #check:checked ~ .checkbtn .bar:nth-child(3) {
+        transform: rotate(45deg) translate(-7px, -6px);
+    }
+}
+
+/* HERO (PORTADA) */
+.hero {
+    height: 100vh;
+    background: url('imagenes/portada.jpg') no-repeat center center/cover;
+    background-attachment: fixed;
+    position: relative;
+}
+
+.hero-overlay {
+    height: 100%;
+    background: rgba(10, 35, 66, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-content {
+    text-align: center;
+    color: white;
+    padding: 0 20px;
+}
+
+.badge {
+    background: var(--verde-acento);
+    padding: 6px 18px;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    margin: 20px 0;
+}
+
+.hero-content p {
+    font-size: 1.3rem;
+    font-weight: 300;
+    margin-bottom: 40px;
+}
+
+.btn-primary {
+    padding: 15px 40px;
+    background: var(--verde-acento);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    margin: 10px;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.btn-secondary {
+    padding: 15px 40px;
+    border: 2px solid white;
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    margin: 10px;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.btn-primary:hover, .btn-secondary:hover {
+    background: var(--dorado);
+    border-color: var(--dorado);
+    color: var(--azul-ejms);
+    transform: translateY(-3px);
+}
+
+/* CARRERAS */
+.carreras-section {
+    padding: 100px 10%;
+    background: var(--gris-fondo);
+}
+
+.main-title {
+    text-align: center;
+    font-size: 2.8rem;
+    color: var(--azul-ejms);
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 60px;
+}
+
+.carreras-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.carrera-card {
+    background: var(--blanco);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: 0.4s;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.carrera-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+.card-img-container {
+    height: 200px;
+    overflow: hidden;
+}
+
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.6s;
+}
+
+.carrera-card:hover .card-img { scale: 1.1; }
+
+.card-body { padding: 30px; text-align: center; }
+
+.card-body h3 {
+    margin-bottom: 15px;
+    color: var(--azul-ejms);
+}
+
+.featured { background: var(--azul-ejms); color: white; }
+.featured .card-body h3 { color: white; }
+.featured .card-body p { color: #ccc; }
+
+/* ANIVERSARIO */
+.aniversario-section { padding: 80px 10%; background: var(--blanco); }
+.aniversario-container { 
+    background: var(--gris-fondo); 
+    border-radius: 40px; 
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.05);
+}
+.aniversario-flex { display: flex; align-items: center; flex-wrap: wrap; }
+.aniversario-img-box { flex: 1; min-width: 350px; height: 450px; position: relative; }
+.ani-img { width: 100%; height: 100%; object-fit: cover; }
+.ani-badge { 
+    position: absolute; top: 30px; left: 30px; background: var(--dorado); 
+    color: white; padding: 12px 25px; border-radius: 10px; font-weight: 700;
+}
+.aniversario-text { flex: 1; min-width: 350px; padding: 60px; }
+.celebracion-tag { color: var(--verde-acento); font-weight: 700; letter-spacing: 2px; font-size: 0.8rem; }
+.aniversario-text h2 { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--azul-ejms); margin: 20px 0; }
+.aniversario-text p { line-height: 1.8; color: #555; margin-bottom: 25px; }
+.lema { font-style: italic; border-left: 5px solid var(--verde-acento); padding-left: 20px; font-weight: 600; color: var(--azul-ejms); }
+
+/* Importar fuente Cinzel para títulos */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap');
+
+/* Estilo de los botones en el menú */
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 10px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #051937;
+    font-weight: 700;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+}
+
+/* Tipografía Cinzel para los títulos de video */
+.titulo-cinzel {
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-size: 2.4rem;
+    color: #051937;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+/* Centrado de los videos */
+.seccion-video-centrada {
+    padding: 100px 5% 50px; /* Espacio para que el menú no tape el título */
+    scroll-margin-top: 70px; /* Ajuste preciso para la redirección */
+    text-align: center;
+}
+
+.fondo-gris { background-color: #f9f9f9; }
+
+.contenedor-video {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.reproductor {
+    width: 100%;
+    border-radius: 15px;
+    border: 5px solid #051937;
+}
+
+.texto-historia {
+    margin-top: 15px;
+    font-family: 'Segoe UI', sans-serif;
+    font-style: italic;
+    color: #444;
+}
+
+/* FOOTER */
+footer {
+    background: var(--azul-ejms);
+    color: white;
+    padding: 60px 10% 30px; /* Reduje un poco el padding para ganar espacio */
+    text-align: center;
+}
+
+/* Contenedor para poner las columnas lado a lado */
+.footer-grid {
+    display: flex;
+    justify-content: space-between; /* Separa las columnas a los extremos */
+    align-items: flex-start;
+    flex-wrap: wrap;               /* Importante: para que en móvil se apilen */
+    gap: 40px;                     /* Espacio entre columnas */
+    max-width: 1200px;
+    margin: 0 auto;                /* Centra el bloque entero */
+    text-align: left;              /* Alinea el texto a la izquierda para verse más profesional */
+}
+
+/* Cada columna del footer */
+footer {
+    background: linear-gradient(135deg, var(--azul-ejms) 0%, #000b1a 100%);
+    color: #ffffff;
+    padding: 80px 10% 20px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.footer-grid {
+    display: grid;
+    /* Crea 3 columnas: Logo, Info y Redes */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Estilo del Logo y Título */
+.footer-logo {
+    height: 85px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0px 4px 10px rgba(0,0,0,0.3));
+    margin-bottom: 10px;
+}
+
+.footer-col h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.footer-col h4 {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    color: var(--verde-acento);
+    margin-bottom: 10px;
+    border-left: 3px solid var(--verde-acento);
+    padding-left: 10px;
+}
+
+/* Enlaces y Contacto */
+.footer-col p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    opacity: 0.9;
+    margin: 0;
+}
+.logo-box {
+    float: left;        /* Alinea el bloque a la izquierda */
+    margin-right: 20px;
+}
+
+.logo-box img {
+    width: 80px;        /* Ajusta el tamaño aquí */
+    display: block;
+}
+
+.phone-link a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.phone-link a:hover {
+    color: var(--verde-acento);
+    padding-left: 5px;
+}
+
+/* Redes Sociales Estilizadas */
+.social-icons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.social-link {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.social-link:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    transform: translateX(10px);
+}
+
+/* Sección de Créditos Final */
+.dev-info {
+    margin-top: 60px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+.dev-info strong {
+    color: var(--verde-acento);
+    text-shadow: 0 0 10px rgba(0, 255, 0, 0.2);
+}
+
+.year {
+    opacity: 0.6;
+    margin-top: 5px;
+}
+
+/* Responsividad para móviles */
+@media (max-width: 768px) {
+    footer {
+        padding: 50px 5% 30px;
+        text-align: center;
+    }
+    
+    .footer-col h4 {
+        border-left: none;
+        border-bottom: 2px solid var(--verde-acento);
+        display: inline-block;
+        padding: 0 10px 5px;
+    }
+
+    .social-link {
+        justify-content: center;
+    }
+}
+
+/* Ajuste para el botón de regreso en las páginas nuevas */
+.btn-back-container {
+    padding: 30px 10%;
+    background: var(--gris-fondo);
+}
+
+.btn-back {
+    padding: 12px 25px;
+    border: 2px solid var(--azul-ejms);
+    color: var(--azul-ejms);
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.btn-back:hover {
+    background: var(--azul-ejms);
+    color: white;
+    transform: translateX(-5px);
+}
+}
+
+
+/*Musica*/
+.audio-instruccion {
+    background: var(--gris-fondo);
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    border: 1px dashed var(--azul-ejms);
+}
+
+.audio-instruccion p {
+    font-size: 0.85rem;
+    color: var(--azul-ejms);
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.audio-personalizado {
+    width: 100%;
+    height: 35px; /* Lo hace más finito y elegante */
+}
